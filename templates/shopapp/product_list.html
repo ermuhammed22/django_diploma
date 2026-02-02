@@ -1,0 +1,162 @@
+{% extends "shopapp/base.html" %}
+
+{% block title %}Каталог{% endblock %}
+
+{% block content %}
+<div class="page">
+    <div class="card">
+        <h1 class="card-title">Каталог товаров</h1>
+
+        <!-- Поиск и сортировка -->
+        <form method="get" class="product-filters-form">
+            <div class="filters-row">
+                <div class="filters-search">
+                    <input
+                        type="text"
+                        name="q"
+                        placeholder="Поиск по названию..."
+                        value="{{ query|default_if_none:'' }}"
+                    >
+                </div>
+
+                <div class="filters-sort">
+                    <label for="sort-select">Сортировать:</label>
+                    <select name="sort" id="sort-select">
+                        <option value="name" {% if sort == 'name' %}selected{% endif %}>
+                            по названию
+                        </option>
+                        <option value="price_asc" {% if sort == 'price_asc' %}selected{% endif %}>
+                            по цене (дешевле → дороже)
+                        </option>
+                        <option value="price_desc" {% if sort == 'price_desc' %}selected{% endif %}>
+                            по цене (дороже → дешевле)
+                        </option>
+                        <option value="popular" {% if sort == 'popular' %}selected{% endif %}>
+                            по популярности
+                        </option>
+                        <option value="reviews" {% if sort == 'reviews' %}selected{% endif %}>
+                            по количеству отзывов
+                        </option>
+                        <option value="new" {% if sort == 'new' %}selected{% endif %}>
+                            по новизне
+                        </option>
+                    </select>
+                </div>
+
+                <div class="filters-stock">
+                    <label>
+                        <input type="checkbox" name="in_stock" value="1"
+                               {% if in_stock == '1' %}checked{% endif %}>
+                        Только в наличии
+                    </label>
+                </div>
+
+                <div class="filters-submit">
+                    <button type="submit" class="btn-secondary">
+                        Применить
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        <!-- Блок категорий -->
+        <div class="filters">
+            <span class="filters-label">Категории:</span>
+
+            {# ссылка "Все" #}
+            {% if not current_category %}
+                <span class="chip chip-active">Все</span>
+            {% else %}
+                <a href="{% url 'shopapp:product_list' %}" class="chip">Все</a>
+            {% endif %}
+
+            {# ссылки по категориям #}
+            {% for cat in categories %}
+                {% if cat == current_category %}
+                    <span class="chip chip-active">{{ cat.name }}</span>
+                {% else %}
+                    <a href="{% url 'shopapp:product_list_by_category' cat.pk %}" class="chip">
+                        {{ cat.name }}
+                    </a>
+                {% endif %}
+            {% endfor %}
+        </div>
+
+        <!-- Список товаров -->
+        {% if products %}
+            {% for product in products %}
+                <div class="product-card">
+                    <div class="product-card__image-wrapper">
+                        {% if product.image %}
+                            <img
+                                src="{{ product.image.url }}"
+                                alt="{{ product.name }}"
+                                class="product-card__image"
+                            >
+                        {% else %}
+                            <div class="product-card__image-placeholder">
+                                Нет фото
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="product-card__info">
+                        <h3 class="product-card__title">
+                            <a href="{{ product.get_absolute_url }}">{{ product.name }}</a>
+                        </h3>
+
+                        <p class="product-card__price">
+                            {{ product.price }} тенге
+                        </p>
+
+                        <p class="product-card__category">
+                            {{ product.category.name }}
+                        </p>
+
+                        <p class="product-card__reviews">
+                            Отзывы:
+                            {% if product.reviews_count %}
+                                <a href="{{ product.get_absolute_url }}#reviews">
+                                    {{ product.reviews_count }}
+                                </a>
+                            {% else %}
+                                пока нет
+                            {% endif %}
+                        </p>
+
+                        <p class="product-card__rating">
+                            {% if product.rating_avg %}
+                                Рейтинг:
+                                {{ product.rating_avg|floatformat:1 }} из 5
+                                ({{ product.reviews_count }} отзыв{{ product.reviews_count|pluralize:",а,ов" }})
+                            {% else %}
+                                Рейтинг: пока нет оценок
+                            {% endif %}
+                        </p>
+
+                        <p class="text-muted" style="font-size: 12px;">
+                            Купили {{ product.purchases_count }} раз(а)
+                        </p>
+
+                        <p>
+                            {% if product.stock > 0 %}
+                                <span class="badge badge-green">В наличии: {{ product.stock }} шт.</span>
+                            {% else %}
+                                <span class="badge badge-amber">Нет в наличии</span>
+                            {% endif %}
+                        </p>
+
+                        <a href="{{ product.get_absolute_url }}" class="btn-primary">
+                            Подробнее
+                        </a>
+                    </div>
+                </div>
+            {% empty %}
+                <p>Товаров пока нет.</p>
+            {% endfor %}
+        {% else %}
+            <p>В этой категории пока нет товаров.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

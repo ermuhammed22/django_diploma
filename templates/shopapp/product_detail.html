@@ -1,0 +1,113 @@
+{% extends "shopapp/base.html" %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    {% if product.image %}
+    <div class="product-detail__image-wrapper">
+        <img
+            src="{{ product.image.url }}"
+            alt="{{ product.name }}"
+            class="product-detail__image"
+        >
+    </div>
+    {% endif %}
+
+  <h2>{{ product.name }}</h2>
+
+  <p><strong>Категория:</strong> {{ product.category.name }}</p>
+  <p><strong>Цена:</strong> {{ product.price }} тенге</p>
+
+    <p>
+        {% if product.stock > 0 %}
+            <span class="badge badge-green">В наличии: {{ product.stock }} шт.</span>
+        {% else %}
+            <span class="badge badge-amber">Нет в наличии</span>
+        {% endif %}
+    </p>
+
+    <p>
+      <strong>Рейтинг:</strong>
+      {% if product.reviews_count %}
+          {{ product.rating_avg|floatformat:1 }} из 5
+          ({{ product.reviews_count }} отзывов)
+      {% else %}
+          пока нет отзывов
+      {% endif %}
+    </p>
+
+    {% if product.stock > 0 %}
+        <form action="{% url 'shopapp:cart_add' product.id %}" method="post" style="margin-top: 1rem;">
+            {% csrf_token %}
+            <label>
+                Количество:
+                <input type="number" name="quantity" min="1" max="{{ product.stock }}" value="1">
+            </label>
+            <button type="submit" class="btn-primary">Добавить в корзину</button>
+        </form>
+    {% else %}
+        <p class="text-muted" style="margin-top: 1rem;">
+            Этот товар сейчас недоступен для заказа.
+        </p>
+    {% endif %}
+
+  <hr style="margin: 1.5rem 0;">
+
+  <h3 id="reviews">Отзывы</h3>
+
+  {% if reviews %}
+      <div class="reviews-list">
+          {% for r in reviews %}
+              <div class="review-item">
+                  <div class="review-header">
+                      <strong>
+                          {% if r.author_name %}
+                              {{ r.author_name }}
+                          {% elif r.user %}
+                              {{ r.user.get_full_name|default:r.user.username }}
+                          {% else %}
+                              Покупатель
+                          {% endif %}
+                      </strong>
+                      <span class="review-rating">{{ r.rating }} ★</span>
+                      <span class="review-date">{{ r.created_at|date:"d.m.Y H:i" }}</span>
+                  </div>
+                  <p class="review-text">{{ r.text|linebreaksbr }}</p>
+              </div>
+          {% endfor %}
+      </div>
+  {% else %}
+      <p class="text-muted">Пока нет отзывов. Станьте первым!</p>
+  {% endif %}
+
+  {% if user.is_authenticated %}
+      <div class="review-form">
+          <h4>Оставить отзыв</h4>
+          <form method="post" action="#reviews">
+              {% csrf_token %}
+              <div class="form-row">
+                  {{ review_form.rating.label_tag }}
+                  {{ review_form.rating }}
+                  {{ review_form.rating.errors }}
+              </div>
+              <div class="form-row">
+                  {{ review_form.text.label_tag }}
+                  {{ review_form.text }}
+                  {{ review_form.text.errors }}
+              </div>
+              <button type="submit" class="btn-primary">Отправить отзыв</button>
+          </form>
+      </div>
+  {% else %}
+      <p class="text-muted" style="margin-top: 1rem;">
+          Чтобы оставить отзыв, <a href="{% url 'shopapp:login' %}?next={{ request.path }}">войдите в аккаунт</a>.
+      </p>
+  {% endif %}
+
+  <p style="margin-top: 1rem;">
+      ← <a href="{% url 'shopapp:product_list' %}">Вернуться в каталог</a>
+  </p>
+
+</div>
+{% endblock %}

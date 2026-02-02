@@ -1,0 +1,37 @@
+{% extends "shopapp/base.html" %}
+
+{% block title %}Вход{% endblock %}
+
+{% block content %}
+<div class="card auth-card">
+    <h2 class="card-title">Вход</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="form-errors">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <div class="form-row">
+            <label for="{{ form.username.id_for_label }}">Телефон (логин)</label>
+            {{ form.username }}
+        </div>
+
+        <div class="form-row">
+            <label for="{{ form.password.id_for_label }}">Пароль</label>
+            {{ form.password }}
+            {{ form.password.errors }}
+        </div>
+
+        <button type="submit" class="btn-primary mt-2">Войти</button>
+    </form>
+
+    <p class="mt-3">
+        Нет аккаунта?
+        <a href="{% url 'shopapp:register' %}">Зарегистрируйтесь</a>
+    </p>
+</div>
+{% endblock %}

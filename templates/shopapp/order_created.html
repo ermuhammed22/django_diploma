@@ -1,0 +1,41 @@
+{% extends "shopapp/base.html" %}
+
+{% block title %}Спасибо за заказ{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2 class="card-title">Спасибо за заказ!</h2>
+    <p>Ваш заказ успешно оформлен.</p>
+
+    <h3>Состав заказа</h3>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Товар</th>
+                <th>Цена</th>
+                <th>Кол-во</th>
+                <th>Сумма</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in order_items %}
+                <tr>
+                    <td>{{ item.product.name }}</td>
+                    <td>{{ item.price }} тенге</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>{{ item.total_price }} тенге</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <p class="cart-total">
+        <strong>Итого:</strong> {{ order.total_price }} тенге
+    </p>
+
+    <a href="{% url 'shopapp:product_list' %}" class="btn-secondary">
+        Вернуться в каталог
+    </a>
+</div>
+{% endblock %}

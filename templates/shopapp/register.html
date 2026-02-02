@@ -1,0 +1,54 @@
+{% extends "shopapp/base.html" %}
+
+{% block title %}Регистрация{% endblock %}
+
+{% block content %}
+<div class="page">
+    <div class="card auth-card">
+        <h1 class="card-title">Регистрация</h1>
+
+        {# Общие ошибки формы #}
+        {% if form.non_field_errors %}
+            <div class="form-errors">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            {# Телефон #}
+            <div class="form-row">
+                <label for="{{ form.phone.id_for_label }}">Телефон</label>
+                {{ form.phone.errors }}
+                {{ form.phone }}
+            </div>
+
+            {# Пароль #}
+            <div class="form-row">
+                <label for="{{ form.password1.id_for_label }}">Пароль</label>
+                {{ form.password1.errors }}
+                {{ form.password1 }}
+            </div>
+
+            {# Подтверждение пароля #}
+            <div class="form-row">
+                <label for="{{ form.password2.id_for_label }}">Подтверждение пароля</label>
+                {{ form.password2.errors }}
+                {{ form.password2 }}
+            </div>
+
+            <div class="form-row">
+                <button type="submit" class="btn btn-primary">
+                    Зарегистрироваться
+                </button>
+            </div>
+        </form>
+
+        <p class="text-muted" style="margin-top:8px;">
+            После регистрации вы сможете заполнить ФИО, адрес, телефон,
+            данные для доставки и карты в профиле.
+        </p>
+    </div>
+</div>
+{% endblock %}

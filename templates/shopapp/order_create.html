@@ -1,0 +1,204 @@
+{% extends "shopapp/base.html" %}
+
+{% block title %}Оформление заказа{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2 class="card-title">Оформление заказа</h2>
+
+    <div class="checkout-layout">
+        <!-- Левая часть: форма -->
+        <div class="checkout-form">
+            <h3>Данные для доставки</h3>
+
+            <form method="post">
+                {% csrf_token %}
+
+                {% if form.errors %}
+                  <div class="form-errors">
+                      {{ form.errors }}
+                  </div>
+                {% endif %}
+
+                {% if form.non_field_errors %}
+                    <div class="form-errors">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <div class="form-row">
+                    <label for="{{ form.full_name.id_for_label }}">ФИО</label>
+                    {{ form.full_name }}
+                    {{ form.full_name.errors }}
+                </div>
+
+                <div class="form-row">
+                    <label for="{{ form.email.id_for_label }}">E-mail</label>
+                    {{ form.email }}
+                    {{ form.email.errors }}
+                </div>
+
+                <div class="form-row">
+                    <label for="{{ form.phone.id_for_label }}">Телефон</label>
+                    {{ form.phone }}
+                    {{ form.phone.errors }}
+                </div>
+
+                <div class="form-row">
+                    <label for="{{ form.address.id_for_label }}">Адрес доставки</label>
+                    {{ form.address }}
+                    {{ form.address.errors }}
+                </div>
+
+                {# Способ доставки #}
+                <div class="form-row">
+                    <label for="{{ form.delivery_type.id_for_label }}">Способ доставки</label>
+                    {{ form.delivery_type }}
+                    {{ form.delivery_type.errors }}
+                </div>
+
+                {# Способ оплаты #}
+                <div class="form-row">
+                    <label for="{{ form.payment_method.id_for_label }}">Способ оплаты</label>
+                    {{ form.payment_method }}
+                    {{ form.payment_method.errors }}
+                </div>
+
+                {# Комментарий к заказу #}
+                <div class="form-row">
+                    <label for="{{ form.comment.id_for_label }}">Комментарий к заказу</label>
+                    {{ form.comment }}
+                    {{ form.comment.errors }}
+                </div>
+
+                <button type="submit" class="btn-primary mt-3">
+                    Подтвердить заказ
+                </button>
+            </form>
+        </div>
+
+        <!-- Правая часть: краткое содержимое корзины -->
+        <div class="checkout-summary">
+            <h3>Ваш заказ</h3>
+
+            {% if cart_items %}
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Товар</th>
+                            <th>Кол-во</th>
+                            <th class="text-right">Сумма</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in cart_items %}
+                            <tr>
+                                <td>{{ item.product.name }}</td>
+                                <td>{{ item.quantity }}</td>
+                                <td class="text-right">
+                                    {{ item.line_total }} тенге
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+                <div id="shipping-summary"
+                     data-items-total="{{ cart_total }}"
+                     data-free="{{ delivery_settings.free_shipping_threshold }}"
+                     data-standard="{{ delivery_settings.standard_shipping_price }}"
+                     data-express="{{ delivery_settings.express_extra_price }}">
+                    <p>
+                        Товары:
+                        <strong id="items-total">{{ cart_total }} тенге</strong>
+                    </p>
+
+                    <p id="standard-line"></p>
+                    <p id="express-line"></p>
+
+                    <p id="shipping-total-line" class="mt-1"></p>
+                    <p id="grand-total-line" class="mt-1"></p>
+                </div>
+            {% else %}
+                <p>Корзина пуста.</p>
+            {% endif %}
+
+            <p class="mt-2">
+                ← <a href="{% url 'shopapp:cart_detail' %}">Вернуться в корзину</a>
+            </p>
+        </div>
+    </div>
+</div>
+<script>
+(function () {
+    const summary = document.getElementById('shipping-summary');
+    if (!summary) return;
+
+    const itemsTotal = parseFloat(summary.dataset.itemsTotal);
+    const freeThreshold = parseFloat(summary.dataset.free);
+    const standardPrice = parseFloat(summary.dataset.standard);
+    const expressExtra = parseFloat(summary.dataset.express);
+
+    const selectDelivery = document.getElementById('id_delivery_type');
+    const standardLine = document.getElementById('standard-line');
+    const expressLine = document.getElementById('express-line');
+    const shippingTotalLine = document.getElementById('shipping-total-line');
+    const grandTotalLine = document.getElementById('grand-total-line');
+
+    function formatMoney(x) {
+        return x.toFixed(2).replace(/\.00$/, '');
+    }
+
+    function updateShipping() {
+        if (!selectDelivery) return;
+        const type = selectDelivery.value; // "standard" или "express"
+
+        let delivery = 0;
+        let standard = 0;
+        let express = 0;
+
+        // обычная доставка, если сумма меньше порога
+        if (itemsTotal < freeThreshold) {
+            standard = standardPrice;
+            delivery += standardPrice;
+        }
+
+        // доплата за экспресс
+        if (type === 'express') {
+            express = expressExtra;
+            delivery += expressExtra;
+        }
+
+        // строки
+        if (standard > 0) {
+            standardLine.textContent =
+                'Обычная доставка: +' + formatMoney(standard) + ' тенге';
+        } else {
+            standardLine.textContent = 'Обычная доставка: бесплатно';
+        }
+
+        if (type === 'express') {
+            expressLine.style.display = '';
+            expressLine.textContent =
+                'Экспресс-доплата: +' + formatMoney(express) + ' тенге';
+        } else {
+            expressLine.style.display = 'none';
+            expressLine.textContent = '';
+        }
+
+        shippingTotalLine.textContent =
+            'Итого доставка: ' + formatMoney(delivery) + ' тенге';
+        grandTotalLine.textContent =
+            'Итого к оплате: ' + formatMoney(itemsTotal + delivery) + ' тенге';
+    }
+
+    // при смене способа доставки пересчитываем
+    if (selectDelivery) {
+        selectDelivery.addEventListener('change', updateShipping);
+    }
+
+    // первичный расчёт при загрузке страницы
+    updateShipping();
+})();
+</script>
+{% endblock %}

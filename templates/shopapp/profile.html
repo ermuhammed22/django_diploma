@@ -1,0 +1,195 @@
+{% extends "shopapp/base.html" %}
+
+{% block title %}Профиль{% endblock %}
+
+{% block content %}
+<div class="page">
+    <div class="card auth-card">
+        <h1 class="card-title">Профиль</h1>
+        <p class="text-muted" style="margin-top:4px;">
+            ID клиента: <strong>{{ request.user.id }}</strong>
+        </p>
+
+        {# -------- ФОРМА ПРОФИЛЯ (аватар, ФИО, контакты, доставка, платёжные данные) -------- #}
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="save_profile">
+
+            {% if user_form.non_field_errors %}
+                <div class="form-errors">
+                    {{ user_form.non_field_errors }}
+                </div>
+            {% endif %}
+            {% if profile_form.non_field_errors %}
+                <div class="form-errors">
+                    {{ profile_form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <!-- Аватарка -->
+            <div class="form-row{% if profile_form.avatar.errors %} field-error{% endif %}">
+                <label for="{{ profile_form.avatar.id_for_label }}">Аватар</label>
+                {% if profile_form.instance.avatar %}
+                    <div class="profile-avatar">
+                        <img src="{{ profile_form.instance.avatar.url }}" alt="Аватар" height="80">
+                    </div>
+                {% endif %}
+                {{ profile_form.avatar }}
+                {% for error in profile_form.avatar.errors %}
+                    <div class="field-error-message">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            {# Базовые данные аккаунта #}
+            <div class="form-row{% if user_form.username.errors %} field-error{% endif %}">
+                <label for="{{ user_form.username.id_for_label }}">Логин (телефон)</label>
+                {{ user_form.username }}
+                {% for error in user_form.username.errors %}
+                    <div class="field-error-message">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="form-row{% if user_form.email.errors %} field-error{% endif %}">
+                <label for="{{ user_form.email.id_for_label }}">E-mail</label>
+                {{ user_form.email }}
+                {% for error in user_form.email.errors %}
+                    <div class="field-error-message">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="form-row{% if user_form.first_name.errors %} field-error{% endif %}">
+                <label for="{{ user_form.first_name.id_for_label }}">Имя</label>
+                {{ user_form.first_name }}
+                {% for error in user_form.first_name.errors %}
+                    <div class="field-error-message">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="form-row{% if user_form.last_name.errors %} field-error{% endif %}">
+                <label for="{{ user_form.last_name.id_for_label }}">Фамилия</label>
+                {{ user_form.last_name }}
+                {% for error in user_form.last_name.errors %}
+                    <div class="field-error-message">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <hr>
+
+            {# Контакты и доставка #}
+            <h2 class="card-title" style="font-size:18px; margin-top:8px;">Данные для доставки</h2>
+
+            <div class="form-row{% if profile_form.phone.errors %} field-error{% endif %}">
+                <label for="{{ profile_form.phone.id_for_label }}">Телефон</label>
+                {{ profile_form.phone }}
+                {% for error in profile_form.phone.errors %}
+                    <div class="field-error-message">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="form-row{% if profile_form.default_address.errors %} field-error{% endif %}">
+                <label for="{{ profile_form.default_address.id_for_label }}">Основной адрес доставки</label>
+                {{ profile_form.default_address }}
+                {% for error in profile_form.default_address.errors %}
+                    <div class="field-error-message">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="form-row{% if profile_form.city.errors %} field-error{% endif %}">
+                <label for="{{ profile_form.city.id_for_label }}">Город</label>
+                {{ profile_form.city }}
+                {% for error in profile_form.city.errors %}
+                    <div class="field-error-message">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="form-row{% if profile_form.postal_code.errors %} field-error{% endif %}">
+                <label for="{{ profile_form.postal_code.id_for_label }}">Почтовый индекс</label>
+                {{ profile_form.postal_code }}
+                {% for error in profile_form.postal_code.errors %}
+                    <div class="field-error-message">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="form-row{% if profile_form.delivery_notes.errors %} field-error{% endif %}">
+                <label for="{{ profile_form.delivery_notes.id_for_label }}">Комментарий для курьера</label>
+                {{ profile_form.delivery_notes }}
+                {% for error in profile_form.delivery_notes.errors %}
+                    <div class="field-error-message">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <hr>
+
+            {# «Безопасные» реквизиты карты #}
+            <h2 class="card-title" style="font-size:18px; margin-top:8px;">Платёжные данные</h2>
+
+            <div class="form-row{% if profile_form.card_holder.errors %} field-error{% endif %}">
+                <label for="{{ profile_form.card_holder.id_for_label }}">Держатель карты</label>
+                {{ profile_form.card_holder }}
+                {% for error in profile_form.card_holder.errors %}
+                    <div class="field-error-message">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="form-row{% if profile_form.card_brand.errors %} field-error{% endif %}">
+                <label for="{{ profile_form.card_brand.id_for_label }}">Банк / тип карты</label>
+                {{ profile_form.card_brand }}
+                {% for error in profile_form.card_brand.errors %}
+                    <div class="field-error-message">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="form-row{% if profile_form.card_last4.errors %} field-error{% endif %}">
+                <label for="{{ profile_form.card_last4.id_for_label }}">Последние 4 цифры карты</label>
+                {{ profile_form.card_last4 }}
+                <span class="text-muted">
+                    Полный номер и CVV хранятся только в платёжной системе.
+                </span>
+                {% for error in profile_form.card_last4.errors %}
+                    <div class="field-error-message">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="form-row">
+                <button type="submit" class="btn btn-primary">Сохранить профиль</button>
+            </div>
+        </form>
+
+        {# -------- ОТДЕЛЬНАЯ ФОРМА ДЛЯ СМЕНЫ ПАРОЛЯ -------- #}
+        <hr>
+        <h2 class="card-title" style="font-size:18px; margin-top:8px;">Смена пароля</h2>
+
+        <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="change_password">
+
+            {% if password_form.non_field_errors %}
+                <div class="form-errors">
+                    {{ password_form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="form-row{% if password_form.password1.errors %} field-error{% endif %}">
+                <label for="{{ password_form.password1.id_for_label }}">Новый пароль</label>
+                {{ password_form.password1 }}
+                {% for error in password_form.password1.errors %}
+                    <div class="field-error-message">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="form-row{% if password_form.password2.errors %} field-error{% endif %}">
+                <label for="{{ password_form.password2.id_for_label }}">Повторите пароль</label>
+                {{ password_form.password2 }}
+                {% for error in password_form.password2.errors %}
+                    <div class="field-error-message">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="form-row">
+                <button type="submit" class="btn btn-secondary">Сменить пароль</button>
+            </div>
+        </form>
+
+    </div>
+</div>
+{% endblock %}

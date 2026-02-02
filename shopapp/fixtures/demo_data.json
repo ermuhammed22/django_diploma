@@ -1,0 +1,793 @@
+[
+{
+  "model": "auth.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$870000$ta74RzYMPhT441ROYLHyiq$p7V5tBxZddPbbVTwOTVfz8FbD1q8epPJQ7GXmnP+AQw=",
+    "last_login": "2026-01-29T11:38:10.306Z",
+    "is_superuser": true,
+    "username": "admin",
+    "first_name": "",
+    "last_name": "",
+    "email": "ermuhammed.m.k@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-01-21T05:27:32.378Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 2,
+  "fields": {
+    "password": "pbkdf2_sha256$870000$GBnOA39DpWdn36XvIyeK7c$vx6kv61S/4njmNlHJj/A99UKYwpKMLm0EQsb8Wn5RCs=",
+    "last_login": "2026-01-23T10:02:14.632Z",
+    "is_superuser": false,
+    "username": "test@example.com",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-01-23T06:47:18.665Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 3,
+  "fields": {
+    "password": "pbkdf2_sha256$870000$kcFnyLu41AfL2hFAvhp0Cc$zowdorgg8B7diUgtI057Bz0cmONsx1PoHFz4egw78BI=",
+    "last_login": "2026-01-23T12:37:10.836Z",
+    "is_superuser": false,
+    "username": "Test2",
+    "first_name": "Тестовый",
+    "last_name": "пользователь2",
+    "email": "test2@example.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-01-23T10:04:26.162Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 4,
+  "fields": {
+    "password": "pbkdf2_sha256$870000$CKNZrGAgFrxb4oMD6JJyDE$XSVShsgebXW0IQ+3tfqlpiUx5wOyqkejVF72OY71Bs0=",
+    "last_login": "2026-01-30T06:43:39.193Z",
+    "is_superuser": false,
+    "username": "+77479658335",
+    "first_name": "Er",
+    "last_name": "Ka",
+    "email": "din_client@example.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-01-26T09:23:50.101Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 5,
+  "fields": {
+    "password": "pbkdf2_sha256$870000$7wxBs0v09O3cpZoPOXNNtZ$eE1s4BxhUPMd3XNSN8XAooKp2/mWuZFn2QSueyai/3c=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "77001112233",
+    "first_name": "Иван",
+    "last_name": "Покупатель",
+    "email": "customer1@example.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-01-30T07:35:03.095Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 6,
+  "fields": {
+    "password": "pbkdf2_sha256$870000$R1ACDiB7g30LWmnlDL4o6g$V5Mcus8F9YOwolSFIXkBmrMZPbkbbDOVghdDqz//b+E=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "77002223344",
+    "first_name": "Мария",
+    "last_name": "Покупатель",
+    "email": "customer2@example.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-01-30T07:35:03.335Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "shopapp.userprofile",
+  "pk": 1,
+  "fields": {
+    "user": 4,
+    "avatar": "avatars/f46080cf179b65a3d226d818348299b2.jpg",
+    "phone": "+77479658335",
+    "default_address": "Dostyk 75",
+    "city": "Алматы",
+    "postal_code": "070000",
+    "delivery_notes": "Оставьте у двери",
+    "card_holder": "ERMUHAMMED KASIMBEKOV",
+    "card_brand": "Каспи",
+    "card_last4": "3355",
+    "created_at": "2026-01-26T09:23:50.341Z",
+    "updated_at": "2026-01-30T06:43:22.713Z"
+  }
+},
+{
+  "model": "shopapp.userprofile",
+  "pk": 2,
+  "fields": {
+    "user": 1,
+    "avatar": "avatars/f46080cf179b65a3d226d818348299b2_IZmFZtz.jpg",
+    "phone": "",
+    "default_address": "",
+    "city": "",
+    "postal_code": "",
+    "delivery_notes": "",
+    "card_holder": "",
+    "card_brand": "",
+    "card_last4": "",
+    "created_at": "2026-01-26T11:30:48.385Z",
+    "updated_at": "2026-01-28T13:37:05.108Z"
+  }
+},
+{
+  "model": "shopapp.userprofile",
+  "pk": 3,
+  "fields": {
+    "user": 2,
+    "avatar": "",
+    "phone": "",
+    "default_address": "",
+    "city": "",
+    "postal_code": "",
+    "delivery_notes": "",
+    "card_holder": "",
+    "card_brand": "",
+    "card_last4": "",
+    "created_at": "2026-01-28T13:41:29.724Z",
+    "updated_at": "2026-01-28T13:41:29.724Z"
+  }
+},
+{
+  "model": "shopapp.userprofile",
+  "pk": 4,
+  "fields": {
+    "user": 3,
+    "avatar": "",
+    "phone": "",
+    "default_address": "",
+    "city": "",
+    "postal_code": "",
+    "delivery_notes": "",
+    "card_holder": "",
+    "card_brand": "",
+    "card_last4": "",
+    "created_at": "2026-01-28T13:41:29.732Z",
+    "updated_at": "2026-01-28T13:41:29.732Z"
+  }
+},
+{
+  "model": "shopapp.userprofile",
+  "pk": 5,
+  "fields": {
+    "user": 5,
+    "avatar": "",
+    "phone": "77001112233",
+    "default_address": "Алматы, ул. Демо, д.1",
+    "city": "",
+    "postal_code": "",
+    "delivery_notes": "",
+    "card_holder": "",
+    "card_brand": "",
+    "card_last4": "",
+    "created_at": "2026-01-30T07:35:03.096Z",
+    "updated_at": "2026-01-30T07:35:03.333Z"
+  }
+},
+{
+  "model": "shopapp.userprofile",
+  "pk": 6,
+  "fields": {
+    "user": 6,
+    "avatar": "",
+    "phone": "77002223344",
+    "default_address": "Алматы, ул. Демо, д.1",
+    "city": "",
+    "postal_code": "",
+    "delivery_notes": "",
+    "card_holder": "",
+    "card_brand": "",
+    "card_last4": "",
+    "created_at": "2026-01-30T07:35:03.336Z",
+    "updated_at": "2026-01-30T07:35:03.559Z"
+  }
+},
+{
+  "model": "shopapp.category",
+  "pk": 1,
+  "fields": {
+    "name": "Инструменты",
+    "description": "",
+    "is_featured": false
+  }
+},
+{
+  "model": "shopapp.category",
+  "pk": 2,
+  "fields": {
+    "name": "Канцелярские товары",
+    "description": "",
+    "is_featured": false
+  }
+},
+{
+  "model": "shopapp.category",
+  "pk": 3,
+  "fields": {
+    "name": "Канцелярия",
+    "description": "Канцелярские товары",
+    "is_featured": false
+  }
+},
+{
+  "model": "shopapp.product",
+  "pk": 1,
+  "fields": {
+    "name": "Молоток",
+    "category": 1,
+    "description": "Молоток с деревянной ручкой (800г)",
+    "price": "3000.00",
+    "sort_index": 0,
+    "is_limited_edition": false,
+    "stock": 18,
+    "created_at": "2026-01-21T05:40:19.272Z",
+    "updated_at": "2026-01-23T10:47:13.520Z",
+    "image": "products/132307232-1000x1000_MVcqz0m.jpg"
+  }
+},
+{
+  "model": "shopapp.product",
+  "pk": 2,
+  "fields": {
+    "name": "Блокнот",
+    "category": 2,
+    "description": "Блокнот с ручкой",
+    "price": "2500.00",
+    "sort_index": 0,
+    "is_limited_edition": false,
+    "stock": 18,
+    "created_at": "2026-01-21T05:44:31.325Z",
+    "updated_at": "2026-01-23T10:47:13.518Z",
+    "image": "products/10626801_b-600x450_fXT0oKK.jpg"
+  }
+},
+{
+  "model": "shopapp.product",
+  "pk": 3,
+  "fields": {
+    "name": "Отвертка",
+    "category": 1,
+    "description": "Крестовая отвертка Stayer \"Profi-Protech\" PH3 150мм",
+    "price": "1550.00",
+    "sort_index": 6,
+    "is_limited_edition": true,
+    "stock": 19,
+    "created_at": "2026-01-26T13:16:57.043Z",
+    "updated_at": "2026-01-27T13:22:07.224Z",
+    "image": "products/WR7WIBX7.webp"
+  }
+},
+{
+  "model": "shopapp.product",
+  "pk": 4,
+  "fields": {
+    "name": "Отвёртка",
+    "category": 1,
+    "description": "Крестовая отвёртка.",
+    "price": "1550.00",
+    "sort_index": 8,
+    "is_limited_edition": true,
+    "stock": 15,
+    "created_at": "2026-01-30T07:35:03.564Z",
+    "updated_at": "2026-01-30T07:35:03.564Z",
+    "image": ""
+  }
+},
+{
+  "model": "shopapp.deliverysettings",
+  "pk": 1,
+  "fields": {
+    "free_shipping_threshold": "10000.00",
+    "standard_shipping_price": "200.00",
+    "express_extra_price": "500.00"
+  }
+},
+{
+  "model": "shopapp.order",
+  "pk": 1,
+  "fields": {
+    "user": null,
+    "full_name": "",
+    "email": "",
+    "phone": "",
+    "address": "",
+    "delivery_type": "standard",
+    "delivery_price": "0.00",
+    "payment_method": "card",
+    "payment_status": "pending",
+    "payment_error": "",
+    "comment": "",
+    "created_at": "2026-01-21T11:27:14.783Z",
+    "updated_at": "2026-01-21T11:27:14.783Z",
+    "status": "new",
+    "total_price": "5500.00",
+    "user_order_number": 0
+  }
+},
+{
+  "model": "shopapp.order",
+  "pk": 2,
+  "fields": {
+    "user": null,
+    "full_name": "Гость",
+    "email": "guest@example.com",
+    "phone": "",
+    "address": "Адрес не указан",
+    "delivery_type": "standard",
+    "delivery_price": "0.00",
+    "payment_method": "card",
+    "payment_status": "pending",
+    "payment_error": "",
+    "comment": "",
+    "created_at": "2026-01-21T13:16:51.784Z",
+    "updated_at": "2026-01-21T13:16:51.784Z",
+    "status": "new",
+    "total_price": "8500.00",
+    "user_order_number": 0
+  }
+},
+{
+  "model": "shopapp.order",
+  "pk": 3,
+  "fields": {
+    "user": null,
+    "full_name": "Гость",
+    "email": "guest@example.com",
+    "phone": "",
+    "address": "Адрес не указан",
+    "delivery_type": "standard",
+    "delivery_price": "0.00",
+    "payment_method": "card",
+    "payment_status": "pending",
+    "payment_error": "",
+    "comment": "",
+    "created_at": "2026-01-21T13:37:45.136Z",
+    "updated_at": "2026-01-21T13:37:45.136Z",
+    "status": "new",
+    "total_price": "2500.00",
+    "user_order_number": 0
+  }
+},
+{
+  "model": "shopapp.order",
+  "pk": 4,
+  "fields": {
+    "user": 1,
+    "full_name": "admin",
+    "email": "ermuhammed.m.k@gmail.com",
+    "phone": "",
+    "address": "ул. Абая, д.77",
+    "delivery_type": "standard",
+    "delivery_price": "0.00",
+    "payment_method": "card",
+    "payment_status": "pending",
+    "payment_error": "",
+    "comment": "",
+    "created_at": "2026-01-23T06:19:33.201Z",
+    "updated_at": "2026-01-23T06:19:33.201Z",
+    "status": "new",
+    "total_price": "5500.00",
+    "user_order_number": 1
+  }
+},
+{
+  "model": "shopapp.order",
+  "pk": 5,
+  "fields": {
+    "user": 2,
+    "full_name": "Тестовый пользователь",
+    "email": "test@example.com",
+    "phone": "",
+    "address": "ул Тестовая 1",
+    "delivery_type": "standard",
+    "delivery_price": "0.00",
+    "payment_method": "card",
+    "payment_status": "pending",
+    "payment_error": "",
+    "comment": "",
+    "created_at": "2026-01-23T07:01:28.341Z",
+    "updated_at": "2026-01-23T07:01:28.341Z",
+    "status": "new",
+    "total_price": "3000.00",
+    "user_order_number": 1
+  }
+},
+{
+  "model": "shopapp.order",
+  "pk": 6,
+  "fields": {
+    "user": 3,
+    "full_name": "Тестовый пользователь2",
+    "email": "test2@example.com",
+    "phone": "",
+    "address": "Пушкина 62",
+    "delivery_type": "standard",
+    "delivery_price": "0.00",
+    "payment_method": "card",
+    "payment_status": "pending",
+    "payment_error": "",
+    "comment": "",
+    "created_at": "2026-01-23T10:45:28.900Z",
+    "updated_at": "2026-01-23T10:45:28.900Z",
+    "status": "new",
+    "total_price": "0.00",
+    "user_order_number": 1
+  }
+},
+{
+  "model": "shopapp.order",
+  "pk": 7,
+  "fields": {
+    "user": 3,
+    "full_name": "Тестовый пользователь2",
+    "email": "test2@example.com",
+    "phone": "",
+    "address": "Пушкина 62",
+    "delivery_type": "standard",
+    "delivery_price": "0.00",
+    "payment_method": "card",
+    "payment_status": "pending",
+    "payment_error": "",
+    "comment": "",
+    "created_at": "2026-01-23T10:51:02.556Z",
+    "updated_at": "2026-01-23T10:51:02.556Z",
+    "status": "new",
+    "total_price": "5000.00",
+    "user_order_number": 2
+  }
+},
+{
+  "model": "shopapp.order",
+  "pk": 8,
+  "fields": {
+    "user": 4,
+    "full_name": "Er Ka",
+    "email": "Din_client@example.com",
+    "phone": "+77479658335",
+    "address": "Dostyk 75",
+    "delivery_type": "standard",
+    "delivery_price": "0.00",
+    "payment_method": "card",
+    "payment_status": "pending",
+    "payment_error": "",
+    "comment": "",
+    "created_at": "2026-01-26T10:17:13.184Z",
+    "updated_at": "2026-01-26T10:17:13.184Z",
+    "status": "new",
+    "total_price": "3000.00",
+    "user_order_number": 1
+  }
+},
+{
+  "model": "shopapp.order",
+  "pk": 9,
+  "fields": {
+    "user": 4,
+    "full_name": "Er Ka",
+    "email": "Din_client@example.com",
+    "phone": "+77479658335",
+    "address": "Dostyk 75",
+    "delivery_type": "express",
+    "delivery_price": "700.00",
+    "payment_method": "card",
+    "payment_status": "paid",
+    "payment_error": "",
+    "comment": "",
+    "created_at": "2026-01-27T11:36:03.057Z",
+    "updated_at": "2026-01-27T11:36:03.057Z",
+    "status": "paid",
+    "total_price": "5350.00",
+    "user_order_number": 2
+  }
+},
+{
+  "model": "shopapp.order",
+  "pk": 10,
+  "fields": {
+    "user": 4,
+    "full_name": "Er Ka",
+    "email": "Din_client@example.com",
+    "phone": "+77479658335",
+    "address": "Dostyk 75",
+    "delivery_type": "express",
+    "delivery_price": "700.00",
+    "payment_method": "card",
+    "payment_status": "paid",
+    "payment_error": "",
+    "comment": "",
+    "created_at": "2026-01-27T11:39:50.360Z",
+    "updated_at": "2026-01-27T11:39:50.360Z",
+    "status": "paid",
+    "total_price": "5350.00",
+    "user_order_number": 3
+  }
+},
+{
+  "model": "shopapp.order",
+  "pk": 11,
+  "fields": {
+    "user": 4,
+    "full_name": "Er Ka",
+    "email": "Din_client@example.com",
+    "phone": "+77479658335",
+    "address": "Dostyk 75",
+    "delivery_type": "express",
+    "delivery_price": "700.00",
+    "payment_method": "card",
+    "payment_status": "paid",
+    "payment_error": "",
+    "comment": "",
+    "created_at": "2026-01-27T13:03:32.107Z",
+    "updated_at": "2026-01-27T13:03:32.107Z",
+    "status": "paid",
+    "total_price": "3700.00",
+    "user_order_number": 4
+  }
+},
+{
+  "model": "shopapp.order",
+  "pk": 12,
+  "fields": {
+    "user": 4,
+    "full_name": "Er Ka",
+    "email": "Din_client@example.com",
+    "phone": "+77479658335",
+    "address": "Dostyk 75",
+    "delivery_type": "express",
+    "delivery_price": "700.00",
+    "payment_method": "random",
+    "payment_status": "paid",
+    "payment_error": "",
+    "comment": "",
+    "created_at": "2026-01-27T13:19:57.599Z",
+    "updated_at": "2026-01-27T13:19:57.599Z",
+    "status": "paid",
+    "total_price": "2250.00",
+    "user_order_number": 5
+  }
+},
+{
+  "model": "shopapp.order",
+  "pk": 13,
+  "fields": {
+    "user": 4,
+    "full_name": "Er Ka",
+    "email": "Din_client@example.com",
+    "phone": "+77479658335",
+    "address": "Dostyk 75",
+    "delivery_type": "standard",
+    "delivery_price": "200.00",
+    "payment_method": "random",
+    "payment_status": "paid",
+    "payment_error": "",
+    "comment": "",
+    "created_at": "2026-01-29T11:38:48.851Z",
+    "updated_at": "2026-01-29T11:38:48.851Z",
+    "status": "paid",
+    "total_price": "1750.00",
+    "user_order_number": 6
+  }
+},
+{
+  "model": "shopapp.orderitem",
+  "pk": 1,
+  "fields": {
+    "order": 1,
+    "product": 1,
+    "price": "3000.00",
+    "quantity": 1
+  }
+},
+{
+  "model": "shopapp.orderitem",
+  "pk": 2,
+  "fields": {
+    "order": 1,
+    "product": 2,
+    "price": "2500.00",
+    "quantity": 1
+  }
+},
+{
+  "model": "shopapp.orderitem",
+  "pk": 3,
+  "fields": {
+    "order": 2,
+    "product": 1,
+    "price": "3000.00",
+    "quantity": 2
+  }
+},
+{
+  "model": "shopapp.orderitem",
+  "pk": 4,
+  "fields": {
+    "order": 2,
+    "product": 2,
+    "price": "2500.00",
+    "quantity": 1
+  }
+},
+{
+  "model": "shopapp.orderitem",
+  "pk": 5,
+  "fields": {
+    "order": 3,
+    "product": 2,
+    "price": "2500.00",
+    "quantity": 1
+  }
+},
+{
+  "model": "shopapp.orderitem",
+  "pk": 6,
+  "fields": {
+    "order": 4,
+    "product": 2,
+    "price": "2500.00",
+    "quantity": 1
+  }
+},
+{
+  "model": "shopapp.orderitem",
+  "pk": 7,
+  "fields": {
+    "order": 4,
+    "product": 1,
+    "price": "3000.00",
+    "quantity": 1
+  }
+},
+{
+  "model": "shopapp.orderitem",
+  "pk": 8,
+  "fields": {
+    "order": 5,
+    "product": 1,
+    "price": "3000.00",
+    "quantity": 1
+  }
+},
+{
+  "model": "shopapp.orderitem",
+  "pk": 9,
+  "fields": {
+    "order": 7,
+    "product": 2,
+    "price": "2500.00",
+    "quantity": 2
+  }
+},
+{
+  "model": "shopapp.orderitem",
+  "pk": 10,
+  "fields": {
+    "order": 8,
+    "product": 1,
+    "price": "3000.00",
+    "quantity": 1
+  }
+},
+{
+  "model": "shopapp.orderitem",
+  "pk": 11,
+  "fields": {
+    "order": 9,
+    "product": 3,
+    "price": "1550.00",
+    "quantity": 3
+  }
+},
+{
+  "model": "shopapp.orderitem",
+  "pk": 12,
+  "fields": {
+    "order": 10,
+    "product": 3,
+    "price": "1550.00",
+    "quantity": 3
+  }
+},
+{
+  "model": "shopapp.orderitem",
+  "pk": 13,
+  "fields": {
+    "order": 11,
+    "product": 1,
+    "price": "3000.00",
+    "quantity": 1
+  }
+},
+{
+  "model": "shopapp.orderitem",
+  "pk": 14,
+  "fields": {
+    "order": 12,
+    "product": 3,
+    "price": "1550.00",
+    "quantity": 1
+  }
+},
+{
+  "model": "shopapp.orderitem",
+  "pk": 15,
+  "fields": {
+    "order": 13,
+    "product": 3,
+    "price": "1550.00",
+    "quantity": 1
+  }
+},
+{
+  "model": "shopapp.review",
+  "pk": 1,
+  "fields": {
+    "product": 2,
+    "user": 4,
+    "author_name": "Er Ka",
+    "rating": 5,
+    "text": "Классный блокнот",
+    "created_at": "2026-01-27T07:04:51.705Z",
+    "is_active": true
+  }
+},
+{
+  "model": "shopapp.review",
+  "pk": 2,
+  "fields": {
+    "product": 3,
+    "user": 4,
+    "author_name": "Er Ka",
+    "rating": 4,
+    "text": "Слабое качество",
+    "created_at": "2026-01-27T13:23:28.500Z",
+    "is_active": true
+  }
+},
+{
+  "model": "shopapp.review",
+  "pk": 3,
+  "fields": {
+    "product": 3,
+    "user": 4,
+    "author_name": "Er Ka",
+    "rating": 5,
+    "text": "Удобная отвертка",
+    "created_at": "2026-01-28T10:37:08.126Z",
+    "is_active": true
+  }
+}
+]

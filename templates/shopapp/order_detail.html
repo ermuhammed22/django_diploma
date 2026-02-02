@@ -1,0 +1,80 @@
+{% extends "shopapp/base.html" %}
+
+{% block title %}Заказ №{{ order.user_order_number|default:order.id }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2 class="card-title">
+        Заказ №{{ order.user_order_number|default:order.id }}
+        <small>(ID: {{ order.id }})</small>
+    </h2>
+
+    <p><strong>Статус:</strong> {{ order.get_status_display }}</p>
+    <p><strong>Статус оплаты:</strong> {{ order.get_payment_status_display }}</p>
+    {% if order.payment_error %}
+        <p class="text-error">Ошибка оплаты: {{ order.payment_error }}</p>
+    {% endif %}
+
+    <p><strong>Получатель:</strong> {{ order.full_name }}</p>
+    <p><strong>Адрес доставки:</strong> {{ order.address }}</p>
+    <p><strong>E-mail:</strong> {{ order.email }}</p>
+    <p><strong>Телефон:</strong> {{ order.phone }}</p>
+
+    <h3>Состав заказа</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Товар</th>
+                <th>Цена</th>
+                <th>Кол-во</th>
+                <th>Сумма</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+                <tr>
+                    <td>{{ item.product.name }}</td>
+                    <td>{{ item.price }} тенге</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>{{ item.total_price }} тенге</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <p><strong>Товары:</strong> {{ items_total }} тенге</p>
+
+    <h3>Доставка и услуги</h3>
+    <ul>
+        <li>Способ доставки: {{ order.get_delivery_type_display }}</li>
+
+        {% if shipping_base > 0 %}
+            <li>Обычная доставка: +{{ shipping_base }} тенге</li>
+        {% else %}
+            <li>Обычная доставка: бесплатно</li>
+        {% endif %}
+
+        {% if shipping_express_extra > 0 %}
+            <li>Наценка за экспресс-доставку: +{{ shipping_express_extra }} тенге</li>
+        {% endif %}
+    </ul>
+
+    <p><strong>Итого доставка:</strong> {{ order.delivery_price }} тенге</p>
+
+    <p class="cart-total">
+        <strong>Итого к оплате:</strong> {{ order.total_price }} тенге
+    </p>
+
+    {% if order.payment_status != "paid" %}
+        <p class="mt-2">
+            <a href="{% url 'shopapp:order_payment' order.id %}" class="btn btn-secondary">
+                Оплатить заказ
+            </a>
+        </p>
+    {% endif %}
+
+    <a href="{% url 'shopapp:order_list' %}" class="btn-secondary">
+        ← Вернуться к списку заказов
+    </a>
+</div>
+{% endblock %}

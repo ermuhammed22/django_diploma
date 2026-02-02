@@ -1,0 +1,84 @@
+{% extends "shopapp/base.html" %}
+
+{% block title %}
+Оплата заказа №{{ order.user_order_number|default:order.id }}
+{% endblock %}
+
+{% block content %}
+<div class="page">
+    <div class="card auth-card">
+        <h1 class="card-title">
+            Оплата заказа №{{ order.user_order_number|default:order.id }}
+        </h1>
+
+        <p class="text-muted">
+            Сумма к оплате: <strong>{{ order.total_price }} тенге</strong>
+        </p>
+        <p class="text-muted">
+            Способ доставки: {{ order.get_delivery_type_display }}
+        </p>
+        <p class="text-muted">
+            Способ оплаты: {{ order.get_payment_method_display }}
+        </p>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="form-row">
+                <label for="{{ form.number.id_for_label }}">
+                    Номер карты / счёта (до 8 цифр)
+                </label>
+                {{ form.number }}
+                {{ form.number.errors }}
+                <p class="text-muted">
+                    Допускаются только цифры, не более 8.
+                    Номер должен быть чётным и не заканчиваться на 0.
+                </p>
+            </div>
+
+            {# Кнопка генерации только для "Онлайн со случайного чужого счёта" #}
+            {% if order.payment_method == 'random' %}
+                <div class="form-row">
+                    <button type="button"
+                            class="btn btn-secondary"
+                            id="btn-generate-account">
+                        Сгенерировать случайный счёт
+                    </button>
+                </div>
+            {% endif %}
+
+            <div class="form-row">
+                <button type="submit" class="btn btn-primary">
+                    Оплатить
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% if order.payment_method == 'random' %}
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+      const btn = document.getElementById("btn-generate-account");
+      const input = document.getElementById("{{ form.number.id_for_label }}");
+      if (!btn || !input) return;
+
+      function generateEvenAccount() {
+          // генерируем 8-значное число: последняя цифра чётная и не 0
+          let digits = "";
+          for (let i = 0; i < 7; i++) {
+              digits += Math.floor(Math.random() * 10);
+          }
+          const evenDigits = ["2", "4", "6", "8"];
+          digits += evenDigits[Math.floor(Math.random() * evenDigits.length)];
+          return digits;
+      }
+
+      btn.addEventListener("click", function (e) {
+          e.preventDefault();
+          input.value = generateEvenAccount();
+      });
+  });
+</script>
+{% endif %}
+{% endblock %}

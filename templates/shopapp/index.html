@@ -1,0 +1,141 @@
+{% extends "shopapp/base.html" %}
+
+{% block title %}Интернет-магазин{% endblock %}
+
+{% block content %}
+<div class="page">
+
+    {# Приветственный блок #}
+    <div class="card">
+        <h1 class="card-title">Добро пожаловать в магазин</h1>
+        <p class="text-muted">
+            Здесь вы можете выбрать товары, оформить заказ и отслеживать его в личном кабинете.
+        </p>
+    </div>
+
+    {# Избранные категории #}
+    {% if featured_categories %}
+        <div class="card">
+            <h2 class="card-title">Популярные категории</h2>
+            <div class="filters">
+                {% for cat in featured_categories %}
+                    <a href="{% url 'shopapp:product_list_by_category' cat.pk %}"
+                       class="chip">
+                        {{ cat.name }}
+                    </a>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+
+    {# Топ-товары #}
+    {% if top_products %}
+        <div class="card">
+            <h2 class="card-title">Топ-товары</h2>
+
+            {% for product in top_products %}
+                <div class="product-card">
+                    <div class="product-card__image-wrapper">
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}"
+                                 alt="{{ product.name }}"
+                                 class="product-card__image">
+                        {% else %}
+                            <div class="product-card__image-placeholder">
+                                Нет фото
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="product-card__info">
+                        <h3 class="product-card__title">
+                            <a href="{{ product.get_absolute_url }}">{{ product.name }}</a>
+                        </h3>
+
+                        <p class="product-card__price">
+                            {{ product.price }} тенге
+                        </p>
+
+                        <p class="product-card__category">
+                            {{ product.category.name }}
+                        </p>
+
+                        <p class="product-card__reviews">
+                            Отзывы:
+                            {% if product.reviews_count %}
+                                <a href="{{ product.get_absolute_url }}#reviews">
+                                    {{ product.reviews_count }}
+                                </a>
+                            {% else %}
+                                пока нет
+                            {% endif %}
+                        </p>
+
+                        <p class="product-card__rating">
+                            {% if product.rating_avg %}
+                                Рейтинг: {{ product.rating_avg|floatformat:1 }} из 5
+                                ({{ product.reviews_count }} отзыв{% if product.reviews_count|pluralize:",а,ов" %}{% endif %})
+                            {% else %}
+                                Рейтинг: пока нет оценок
+                            {% endif %}
+                        </p>
+
+                        <p>
+                            {% if product.stock > 0 %}
+                                <span class="badge badge-green">
+                                    В наличии: {{ product.stock }} шт.
+                                </span>
+                            {% else %}
+                                <span class="badge badge-amber">Нет в наличии</span>
+                            {% endif %}
+                        </p>
+
+                        <a href="{{ product.get_absolute_url }}" class="btn-primary">
+                            Подробнее
+                        </a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {# Ограниченный тираж #}
+    {% if limited_products %}
+        <div class="card">
+            <h2 class="card-title">Ограниченный тираж</h2>
+
+            <div class="limited-list">
+                {% for product in limited_products %}
+                    <div class="product-card" style="margin-bottom: 10px;">
+                        <div class="product-card__image-wrapper">
+                            {% if product.image %}
+                                <img src="{{ product.image.url }}"
+                                     alt="{{ product.name }}"
+                                     class="product-card__image">
+                            {% else %}
+                                <div class="product-card__image-placeholder">
+                                    Нет фото
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="product-card__info">
+                            <h3 class="product-card__title">
+                                <a href="{{ product.get_absolute_url }}">{{ product.name }}</a>
+                            </h3>
+
+                            <p class="product-card__price">
+                                {{ product.price }} тенге
+                            </p>
+
+                            <span class="badge badge-amber">
+                                Ограниченный тираж
+                            </span>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

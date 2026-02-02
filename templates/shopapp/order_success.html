@@ -1,0 +1,11 @@
+{% extends "shopapp/base.html" %}
+
+{% block title %}Заказ оформлен{% endblock %}
+
+{% block content %}
+<h2>Спасибо за заказ!</h2>
+<p>Ваш заказ №{{ order.id }} успешно создан.</p>
+<p>Мы свяжемся с вами по указанным контактам для уточнения деталей.</p>
+
+<p><a href="{% url 'shopapp:index' %}">На главную</a></p>
+{% endblock %}

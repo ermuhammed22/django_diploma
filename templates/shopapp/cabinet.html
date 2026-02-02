@@ -1,0 +1,71 @@
+{% extends "shopapp/base.html" %}
+
+{% block title %}Личный кабинет{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2 class="card-title">Личный кабинет</h2>
+
+    <div class="cabinet-layout">
+        <!-- Блок пользователя -->
+        <div class="cabinet-user">
+            <h3>Профиль</h3>
+
+            <div class="cabinet-user-header">
+                <div class="cabinet-avatar">
+                    {% if profile.avatar %}
+                        <img src="{{ profile.avatar.url }}" alt="Аватар" class="cabinet-avatar-img">
+                    {% else %}
+                        <div class="cabinet-avatar-placeholder">
+                            {{ request.user.username|first|default:"U" }}
+                        </div>
+                    {% endif %}
+                </div>
+                <div>
+                    <p><strong>{{ request.user.get_full_name|default:request.user.username }}</strong></p>
+                    <p>E-mail: {{ request.user.email|default:"не указан" }}</p>
+                </div>
+            </div>
+
+            <p class="mt-2">
+                <a href="{% url 'shopapp:profile' %}" class="btn-secondary">
+                    Редактировать профиль
+                </a>
+            </p>
+        </div>
+
+        <!-- Блок последнего заказа -->
+        <div class="cabinet-last-order">
+            <h3>Последний заказ</h3>
+
+            {% if last_order %}
+                <p>
+                    Номер: <a href="{% url 'shopapp:order_detail' last_order.id %}">
+                        №{{ last_order.user_order_number|default:last_order.id }}
+                    </a>
+                </p>
+                <p>Дата: {{ last_order.created_at }}</p>
+                <p>Сумма: <strong>{{ last_order.total_price }} тенге</strong></p>
+                <p>Статус: {{ last_order.get_status_display }}</p>
+                {% if last_order.payment_status %}
+                    <p>Статус оплаты: {{ last_order.get_payment_status_display }}</p>
+                {% endif %}
+
+                <p class="mt-2">
+                    <a href="{% url 'shopapp:order_detail' last_order.id %}" class="btn-primary">
+                        Перейти к заказу
+                    </a>
+                </p>
+            {% else %}
+                <p>У вас пока нет заказов.</p>
+            {% endif %}
+
+            <p class="mt-2">
+                <a href="{% url 'shopapp:order_list' %}" class="btn-secondary">
+                    История заказов
+                </a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

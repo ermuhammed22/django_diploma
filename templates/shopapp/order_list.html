@@ -1,0 +1,65 @@
+{% extends "shopapp/base.html" %}
+
+{% block title %}Заказы{% endblock %}
+
+{% block content %}
+<div class="page">
+    <div class="card">
+        <h1 class="card-title">Список заказов</h1>
+
+        {% if orders %}
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Номер</th>
+                        <th>Дата</th>
+                        <th>Сумма</th>
+                        <th>Статус</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                        <tr>
+                            <td>
+                                <a href="{% url 'shopapp:order_detail' order.id %}">
+                                    {# админ видит глобальный ID #}
+                                    {% if request.user.is_staff %}
+                                        {{ order.id }}
+                                    {% elif order.user %}
+                                        {{ order.user_order_number }}
+                                    {% else %}
+                                        {{ order.id }}
+                                    {% endif %}
+                                </a>
+                            </td>
+                            <td>{{ order.created_at }}</td>
+                            <td>{{ order.total_price }} тенге</td>
+                            <td>
+                                <span class="badge
+                                    {% if order.status == 'new' %}
+                                        badge-teal
+                                    {% elif order.status == 'paid' %}
+                                        badge-amber
+                                    {% elif order.status == 'sent' or order.status == 'done' %}
+                                        badge-green
+                                    {% endif %}
+                                ">
+                                    {{ order.get_status_display }}
+                                </span>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>Заказов пока нет.</p>
+        {% endif %}
+
+        <div class="actions">
+            <a href="{% url 'shopapp:product_list' %}" class="btn btn-secondary">
+                Вернуться в каталог
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

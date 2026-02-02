@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Интернет-магазин{% endblock %}</title>
+    {% load static %}
+
+    <!-- ИКОНКИ соцсетей (Font Awesome) -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<div class="layout">
+    <header>
+        <h1 class="site-title">
+            <a href="{% url 'shopapp:index' %}">Интернет-магазин</a>
+        </h1>
+
+        <nav class="top-nav">
+            <!-- ИКОНКИ СОЦСЕТЕЙ -->
+            <div class="header-socials">
+                <a href="#"
+                   class="header-social-icon header-social-icon--vk"
+                   aria-label="Мы во VK">
+                    <i class="fa-brands fa-vk"></i>
+                </a>
+                <a href="#"
+                   class="header-social-icon header-social-icon--tg"
+                   aria-label="Мы в Telegram">
+                    <i class="fa-brands fa-telegram"></i>
+                </a>
+                <a href="#"
+                   class="header-social-icon header-social-icon--ig"
+                   aria-label="Мы в Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+            </div>
+
+            <a href="{% url 'shopapp:index' %}">Главная</a>
+            <a href="{% url 'shopapp:product_list' %}">Каталог</a>
+            <a href="{% url 'shopapp:cart_detail' %}">Корзина</a>
+            <a href="{% url 'shopapp:order_list' %}">Заказы</a>
+
+            <span class="nav-spacer"></span>
+
+            {% if user.is_authenticated %}
+                <a href="{% url 'shopapp:cabinet' %}" class="nav-link">Профиль</a>
+                <span class="nav-user">
+                    Привет, {{ user.first_name|default:user.username }}!
+                </span>
+                <form method="post"
+                      action="{% url 'shopapp:logout' %}"
+                      class="nav-logout-form">
+                    {% csrf_token %}
+                    <button type="submit" class="nav-link nav-link-button">
+                        Выйти
+                    </button>
+                </form>
+            {% else %}
+                <a href="{% url 'shopapp:login' %}" class="nav-link">Войти</a>
+                <a href="{% url 'shopapp:register' %}" class="nav-link">Регистрация</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <main class="card">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <hr>
+        <p>© 2026 Магазин</p>
+    </footer>
+</div>
+
+<script>
+  // Аккуратно прячем уведомления через 3.5 секунды
+  setTimeout(function () {
+      document.querySelectorAll('.alert').forEach(function (el) {
+          el.classList.add('alert-hide');
+      });
+  }, 3500);
+</script>
+</body>
+</html>
