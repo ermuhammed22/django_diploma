@@ -1,0 +1,38 @@
+# Виртуальное окружение
+.venv/
+venv/
+env/
+
+# IDE / редакторы
+.idea/
+.vscode/
+*.iml
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.eggs/
+
+# Django
+db.sqlite3
+/media/
+staticfiles/
+static_root/
+
+# Логи и временные файлы
+*.log
+*.pot
+*.mo
+*.sqlite3-journal
+
+# Секреты / окружение
+.env
+*.env
+
+# Системные файлы
+.DS_Store
+Thumbs.db
